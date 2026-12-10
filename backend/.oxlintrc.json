@@ -1,0 +1,11 @@
+{
+"$schema": "./node_modules/oxlint/configuration_schema.json",
+"plugins": ["import", "node"],
+"env": { "browser": true, "node": true, "es2024": true },
+"categories": { "correctness": "error", "suspicious": "warn" },
+"rules": {
+"no-unused-vars": "error",
+"no-console": "off",
+"import/no-unassigned-import": "off"
+}
+}
