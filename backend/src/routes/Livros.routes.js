@@ -11,7 +11,11 @@ livrosRoutes.get("/", async (req, res) => {
 
 //POST api/livros: cadastrar um livro
 livrosRoutes.post("/", async (req, res) => {
-    const { titulo, autor } = req.body
-    const livro = await Livro.create({ titulo, autor })
+    const titulo = String(req.body.titulo ?? "").trim()
+    const autor = String(req.body.autor ?? "").trim()
+    if(!titulo || !autor){
+       return res.status(400).json({ message: `Preencha o titulo e o autor do livro.`})
+    }
+    const livro = await Livro.create({titulo, autor})
     res.status(201).json(livro)
 })
