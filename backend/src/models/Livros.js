@@ -1,7 +1,7 @@
 import { DataTypes } from "sequelize"
-import sequelize from "../config/database.js"
+import { sequelize } from "../config/database.js"
 
-export const Livro = new sequelize.define("Livro", {
+export const Livro = sequelize.define("Livro", {
  titulo: {
     type: DataTypes.STRING(150),
     allowNull: false
