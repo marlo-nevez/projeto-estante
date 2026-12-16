@@ -15,6 +15,12 @@ app.use(express.json())
 
 app.use("/api/livros", livrosRoutes)
 
-app.get('/api/health', (req, res) => {
-    res.json({status: "ok"})
-}) 
+app.use((erro, req, res, _next) => {
+    console.error(erro);
+    res.status(500).json({erro: `Erro interno no servidor. Tente de novo.`})
+})
+
+//Rota para saber se a api está no ar. 
+// app.get('/api/health', (req, res) => {
+//     res.json({status: "ok"})
+// }) 
