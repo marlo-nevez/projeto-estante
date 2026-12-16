@@ -24,5 +24,12 @@ livrosRoutes.patch("/:id/lido", async (req, res) =>{
     const livro = await Livro.findByPk(req.params.id)
     if(!livro) return res.status(404).json(NAO_ENCONTRADO)
     livro.lido = !livro.lido
+    await livro.save()
     res.json(livro)
+})
+
+livrosRoutes.delete("/:id", async (req, res) => {
+    const apagados  = await Livro.destroy({where: {id: req.params.id}})
+    if(apagados === 0) return res.status(404).json(NAO_ENCONTRADO)
+    res.status(204).end()
 })
