@@ -2,7 +2,7 @@ import { Router } from "express";
 import { Livro } from "../models/Livros.js";
 
 export const livrosRoutes = Router()
-
+const NAO_ENCONTRADO = {erro: `Livro não encontrado.`}
 //GET api/livros: listar livro do mais recente para o mais antigo. 
 livrosRoutes.get("/", async (req, res) => {
     const livros = await Livro.findAll({ order: [['createdAt', 'DESC']]})
@@ -18,4 +18,11 @@ livrosRoutes.post("/", async (req, res) => {
     }
     const livro = await Livro.create({titulo, autor})
     res.status(201).json(livro)
+})
+
+livrosRoutes.patch("/:id/lido", async (req, res) =>{
+    const livro = await Livro.findByPk(req.params.id)
+    if(!livro) return res.status(404).json(NAO_ENCONTRADO)
+    livro.lido = !livro.lido
+    res.json(livro)
 })
