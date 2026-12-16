@@ -1,12 +1,12 @@
 {
-  "name": "frontend",
+  "name": "Estante-Virtual",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
+    "lint": "oxlint src",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,8 +16,6 @@
   "devDependencies": {
     "@babel/core": "^7.29.19",
     "@rolldown/plugin-babel": "^0.3.2",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "@vitejs/devtools": "^0.9.2",
     "@vitejs/devtools-rolldown": "^0.9.2",
     "@vitejs/devtools-vite": "^0.9.2",
