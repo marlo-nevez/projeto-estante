@@ -1,0 +1,208 @@
+/* Padrão visual SENAI da Minha Estante: só as classes que o projeto usa. */
+:root {
+  --azul: #0a5cc5;
+  --azul-escuro: #084a9e;
+  --azul-claro: #e3ecfd;
+  --laranja: #f59e0b;
+  --verde: #2ecc7e;
+  --vermelho: #e5484d;
+  --texto: #1f2430;
+  --texto-suave: #5f6775;
+  --borda: #d9dde5;
+  --fundo: #f9faff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Poppins, "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+} /* Topo azul com a logo */
+.topo {
+  background: var(--azul);
+}
+.topo-conteudo {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.marca img {
+  display: block;
+  height: 30px;
+  filter: brightness(0) invert(1);
+}
+nav {
+  display: flex;
+  gap: 6px;
+}
+nav a {
+  padding: 9px 18px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+nav a:hover,
+nav a.ativo {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+main {
+  max-width: 1180px;
+  margin: 32px auto 48px;
+  padding: 0 24px;
+}
+h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+.subtitulo {
+  margin: 4px 0 24px;
+  color: var(--texto-suave);
+}
+.cartao {
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 24px;
+  box-shadow: 0 2px 10px rgba(16, 40, 90, 0.05);
+}
+.cartao + .cartao {
+  margin-top: 24px;
+} /* Formulário */
+label {
+  display: block;
+  font-weight: 500;
+}
+input {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1px solid #c7ccd6;
+  border-radius: 10px;
+  font: inherit;
+}
+input:focus {
+  outline: 2px solid var(--azul);
+  outline-offset: -1px;
+  border-color: var(--azul);
+}
+.grade-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px 28px;
+}
+.rodape-form {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+button {
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--azul);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--azul-escuro);
+} /* Tabela de livros */
+.tabela {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  padding: 12px;
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 2px solid var(--borda);
+}
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eceef2;
+}
+tr:hover td {
+  background: #f6f8fe;
+}
+.selo {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.selo-verde {
+  background: var(--verde);
+}
+.selo-laranja {
+  background: var(--laranja);
+}
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.acoes button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.acao-editar {
+  background: var(--azul-claro);
+  color: var(--azul);
+}
+.acao-editar:hover {
+  background: #cfdefa;
+}
+.acao-excluir {
+  background: #fdecec;
+  color: var(--vermelho);
+}
+.acao-excluir:hover {
+  background: #fbdcdc;
+}
+/* Mensagens */
+.alerta {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.alerta-ok {
+  background: #e3f8ee;
+  color: #137a48;
+}
+.alerta-erro {
+  background: #fdecec;
+  color: #b3261e;
+}
+.vazio {
+  margin: 24px 0 8px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .topo-conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
