@@ -35,6 +35,25 @@ export default function App() {
       return false;
     }
   }
+  async function alternarLido(livro) {
+    try{
+      await chamarApi(`/api/livros/${livro.id}/lido`, {method: `PATCH`})
+      await carregarLivros()
+    }catch(erro){
+      setMensagem({tipo: `erro`, texto: erro.message })
+    }
+  }
+
+  async function excluir(livro) {
+    if(!window.confirm(`Excluir "${livro.titulo}"?`)) return
+    try{
+      await chamarApi(`/api/livros/${livro.id}`, {method: `DELETE`})
+      setMensagem({tipo: `ok`, texto: `Livro excluido.`})
+      await carregarLivros()
+    }catch(erro){
+      setMensagem({tipo: `erro`, texto: erro.message })
+    }
+  }
   return (
     <>
       
@@ -63,7 +82,7 @@ export default function App() {
           <p className={`alerta alerta-${mensagem.tipo}`}>{mensagem.texto}</p>
         )}
        <FormLivro aoCadastrar={cadastrar} />
-       <ListaLivro Livros={livros}/>
+       <ListaLivro Livros={livros} aoAlternarLido={alternarLido} aoExcluir={excluir}/>
       </main>
     </>
   );
