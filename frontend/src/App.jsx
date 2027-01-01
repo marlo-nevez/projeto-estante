@@ -1,22 +1,49 @@
-// import logo from "../public/react.svg"
 import { useEffect, useState } from "react";
-import { chamarApi } from "./api.js";
-export default function App() {
-    const [apiNoAr, setApiNoAr] = useState(null)
+import { chamarApi } from "./api.js"
+import FormLivro from "./components/FormLivro.jsx"
+import ListaLivro from "./components/ListaLivro.jsx"
 
-    useEffect(() => {
-        chamarApi("/api/health")
-        .then(()=> setApiNoAr(true))
-        .catch((err) => {
-            console.error("error real:", err) 
-            setApiNoAr(false)
-        })
-    }, [])
+const ERRO_API = `A api não respondeu. Confira se o backend está rodando.`;
+
+export default function App() {
+  const [livros, setLivros] = useState([]);
+  const [mensagem, setMensagem] = useState("");
+
+  function carregarLivros() {
+    return chamarApi("/api/livros")
+      .then(setLivros)
+      .catch(() => setMensagem({ tipo: `erro`, texto: ERRO_API }));
+  }
+
+  useEffect(() => {
+    chamarApi("/api/livros")
+    .then(setLivros)
+    .catch(() =>  setMensagem({tipo: `erro`, texto: ERRO_API}));
+  }, []);
+
+  async function cadastrar(livro) {
+    try {
+      await chamarApi("/api/livros", {
+        method: "POST",
+        body: JSON.stringify(livro),
+      });
+      setMensagem({ tipo: "ok", texto: "Livro cadastrado." });
+      await carregarLivros();
+      return true;
+    } catch (erro) {
+      setMensagem({ tipo: "erro", texto: erro.message });
+      return false;
+    }
+  }
   return (
     <>
+      
       <header className="topo">
+        
         <div className="topo-conteudo">
+          
           <span className="marca">
+            
             <img src="/react.svg" alt="SENAI" />
           </span>
           <nav>
@@ -27,16 +54,16 @@ export default function App() {
         </div>
       </header>
       <main>
+        
         <h1>Minha Estante</h1>
         <p className="subtitulo">
-          Cadastre os livros que você quer ler e acompanhe a leitura.{" "}
-        </p> 
-        {apiNoAr === true && <p className="alerta alerta-ok">API conectada.</p>}
-        {apiNoAr === false && (
-            <p className="alerta alerta-erro">
-                A API não respondeu. Confira se o backend está rodando 
-            </p>
+          Cadastre os livros que você quer ler e acompanhe a leitura.
+        </p>
+        {mensagem && (
+          <p className={`alerta alerta-${mensagem.tipo}`}>{mensagem.texto}</p>
         )}
+       <FormLivro aoCadastrar={cadastrar} />
+       <ListaLivro Livros={livros}/>
       </main>
     </>
   );
