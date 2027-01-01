@@ -30,13 +30,16 @@ export default function ListaLivros({ Livros = [], aoAlternarLido, aoExcluir }){
                                     {livro.lido ? `Lido` : `Quero Ler`}
                                 </span>
                             </td>
-                            <td className="acoes">
+                            <td>
+                                <div className="acoes">
                                 <button type="button" className="acao-editar" onClick={() => aoAlternarLido(livro)}>
                                     {livro.lido ? `Marcar como não lido` : `Marcar como lido`}
                                 </button>
                                 <button type="button" className="acao-excluir" onClick={() => aoExcluir(livro)}>
                                     Excluir
                                 </button>
+
+                                </div>
                             </td>
                         </tr>
                     ))}
